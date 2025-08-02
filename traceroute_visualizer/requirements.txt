@@ -1,0 +1,9 @@
+streamlit
+folium
+scapy
+networkx
+pyvis
+geopy
+fastapi
+uvicorn
+requests
