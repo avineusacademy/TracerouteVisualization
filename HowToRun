@@ -1,0 +1,21 @@
+# In Path which has docker-compose.yml run below command
+docker-compose up --build
+
+
+
+
+
+
+
+## DEBUG:
+#
+# Backend
+sudo docker run -it -d -p  8000:8000 --name tb  traceroute_visualizer_backend 
+sudo docker exec -it tb bash 
+uvicorn backend:app --host 0.0.0.0 --port 8000
+
+#
+# Frontend
+sudo docker run -it -d -p 8501:8501 --name tf -v/work/antonyr/AI_Projects/L2L3ProtocolProjects/Trace/traceroute_visualizer:/work/ traceroute_visualizer_frontend
+sudo docker exec -it tf bash
+streamlit run app.py --server.port 8501 --server.address 0.0.0.0
